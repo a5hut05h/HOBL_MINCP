@@ -59,6 +59,7 @@ class Tool(Scenario):
         self._ipcm_initialized = False
         self.skipped = False
         self.started = False
+        self.output_directory = None
         super().__init__(*args, **kwargs)
 
         scenario = kwargs.get('scenario')
@@ -81,6 +82,17 @@ class Tool(Scenario):
             return
 
         self.scenario = scenario
+        dut_name = Params.get('global', 'dut_name').strip()
+        if not dut_name:
+            raise RuntimeError(
+                'global:dut_name must be set in the selected profile to determine whether IPCM is required.'
+            )
+        if not dut_name.upper().startswith('GPT'):
+            self.skipped = True
+            self._ipcm_initialized = True
+            logging.info('IPCM skipped for non-GPT DUT: %s', dut_name)
+            return
+
         self.ipcm_directory = os.path.join(os.path.dirname(__file__), 'ipcm')
         self.start_script = os.path.join(self.ipcm_directory, 'Start-IPCM-HOBL.ps1')
         self.stop_script = os.path.join(self.ipcm_directory, 'Stop-IPCM-HOBL.ps1')
@@ -310,7 +322,7 @@ class Tool(Scenario):
         return any(test is self.scenario for test, _ in failed_tests)
 
     def _stop(self, force=False):
-        if self.skipped:
+        if self.skipped or self.output_directory is None:
             return
         state_path = os.path.join(self.output_directory, '.ipcm-session.json')
         if not self.started and not os.path.exists(state_path):

@@ -30,6 +30,8 @@ def extract_run(run_dir: Path) -> dict | None:
 
     Returns:
         Combined dict with run_info, device_config, power_metrics, perf_metrics.
+        For GPT devices, power_metrics also includes IPCM readings in mW;
+        ipcm_power_metrics is retained and power calculations are unchanged.
         None if the run is not in PASS state.
     """
     run_dir = Path(run_dir)
@@ -60,6 +62,8 @@ def extract_run(run_dir: Path) -> dict | None:
     perf.extend(parse_teams_call_health(run_dir))
     etl = parse_etl_files(run_dir)
     ipcm_power = parse_ipcm_power(run_dir)
+    if device_config.get("device_name", "").strip().upper().startswith("GPT"):
+        power.extend(ipcm_power)
 
     result = {
         "run_info": ri,

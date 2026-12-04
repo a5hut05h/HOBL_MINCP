@@ -1,7 +1,18 @@
 # IPCM HOBL Integration
 
 IPCM is an optional host-side HOBL tool. It runs only for scenario rows that
-include `ipcm_log` in their selected tools.
+include `ipcm_log` in their selected tools and whose selected profile's
+`global:dut_name` starts with `GPT` (case-insensitive, ignoring surrounding
+whitespace).
+
+For other devices, IPCM is skipped before checking files, administrator
+permissions, or the interactive session. No IPCM processes or output directories
+are created, and other scenario tools are unchanged. A missing or blank
+`global:dut_name` is a configuration error.
+
+The extractor adds GPT IPCM average rail readings to `power_metrics` in mW,
+while retaining `ipcm_power_metrics`. IPCM readings are not added to
+`perf_metrics` and do not change the existing power calculations.
 
 ## Job configuration
 
