@@ -57,7 +57,7 @@
         "children": [],
         "delay": "0",
         "description": "Send Request to delete Bots Meeting",
-        "enabled": true,
+        "enabled": false,
         "file_name": [
             "code_YTVVTX.py"
         ],
