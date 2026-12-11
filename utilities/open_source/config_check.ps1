@@ -1138,6 +1138,8 @@ else {
     # Screen Size
     Write-KeyVal "Screen Size (in)" ""
 
+    Write-KeyVal "DUT Type" ""
+
     # Product
     if (!$Win32_ComputerSystem) { $global:Win32_ComputerSystem = @(Get-WmiObject Win32_ComputerSystem) }
     # TODO: we need to lookup product name from database/list for unreleased products
@@ -1310,6 +1312,12 @@ else {
     get-ciminstance -class "cim_physicalmemory" | % { $capacity += $_.Capacity }
     $memsize = (($capacity / 1MB) / 1kB)
     Write-KeyVal "Memory Size (GB)" $memsize
+
+    $usableKB = (Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop).TotalVisibleMemorySize
+    if ($usableKB) {
+        $usableGB = [Math]::Ceiling($usableKB / 1MB)
+        Write-KeyVal "Usable RAM (GB)" $usableGB
+    }
 
     $drive = ""
     Get-WmiObject -Class win32_diskdrive | % { if ($_.DeviceID -like "*PHYSICALDRIVE0") { $drive = $_ } }
@@ -1651,7 +1659,17 @@ else {
     }
 
     # Power Plan
-    $val = ((Get-WmiObject -Class win32_powerplan -Namespace 'root/cimv2/power' | where { $_.IsActive -eq $true }).ElementName)
+    $val = "Not Supported"
+    try {
+        $activePowerPlan = Get-WmiObject -Class win32_powerplan -Namespace 'root/cimv2/power' -ErrorAction Stop |
+            Where-Object { $_.IsActive -eq $true }
+        if ($activePowerPlan.ElementName) {
+            $val = $activePowerPlan.ElementName
+        }
+    }
+    catch {
+        Write-Warning " ERROR - Unable to query the active power plan: $($_.Exception.Message)"
+    }
     Write-keyVal "Power Plan" $val
 
     # Power Mode Overlay (Effective)

@@ -156,6 +156,9 @@ params.setDefault('global', 'negative_delay_debug', '1', desc="1 = prints error 
 
 # Set default net_prep to handle insertion of net_prep in prep scenario
 params.setDefault("net_prep", 'connection', 'Wi-Fi')  # Wi-Fi, Cellular, or Ethernet
+params.setDefault('global', 'fungates_upload_enabled', '0', desc="Auto-extract results and upload ETL files to Fungates after each PASS run.", valOptions=["1", "0"])
+params.setDefault('global', 'fungates_cse_uploader_path', '', desc="Full path to CSEUploader.exe. Leave blank to use the bundled one in utilities/fungates_uploader.")
+params.setDefault('global', 'dut_type', '', desc="Hardware platform of the DUT, used to select the correct SOC power formula in reporting. Leave blank if unknown.", valOptions=["", "Pantherlake/LunarLake surface", "HP chiharu", "Cadmus Romulus", "Cadmus Denali", "Heracles", "Purwa"])
 
 # Command line arguments
 core.arguments.Arguments()
@@ -652,6 +655,52 @@ def preps_missing_print(prep_scenarios_to_run):
             logging.error(f"Missing prep: {p}")
 
 
+def _post_run_extract_and_upload(run_dir_str):
+    """Extract passing run results and optionally upload ETL files to Fungates."""
+    if params.get('global', 'fungates_upload_enabled') != '1':
+        return
+    if params.get('global', 'collection_enabled') == '0':
+        return
+
+    from utilities.extractor.json_builder import extract_run, save_json
+
+    run_path = Path(run_dir_str)
+    logging.info("Extracting run results from: %s", run_dir_str)
+    extracted = extract_run(run_path)
+    if extracted is None:
+        logging.warning("Extractor returned no data for %s; skipping Fungates upload", run_dir_str)
+        return
+
+    hobl_result_json = run_path / "hobl_result.json"
+    save_json(extracted, hobl_result_json)
+    logging.info("Saved hobl_result.json to %s", hobl_result_json)
+
+    uploader_ps1 = Path(__file__).parents[1] / "utilities" / "fungates_uploader" / "Upload-ToFungates.ps1"
+    if not uploader_ps1.exists():
+        logging.error("Upload-ToFungates.ps1 not found at %s", uploader_ps1)
+        return
+
+    cmd = [
+        "powershell.exe",
+        "-ExecutionPolicy", "Unrestricted",
+        "-File", str(uploader_ps1),
+        "-InputFolder", run_dir_str,
+    ]
+    cse_path = params.get('global', 'fungates_cse_uploader_path')
+    if cse_path:
+        cmd += ["-CSEUploaderPath", cse_path]
+
+    logging.info("Launching Fungates uploader for %s", run_dir_str)
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.stdout:
+        for line in proc.stdout.splitlines():
+            logging.info("[fungates] %s", line)
+    if proc.returncode != 0:
+        logging.error("Fungates upload failed (exit %d): %s", proc.returncode, proc.stderr.strip())
+    else:
+        logging.info("Fungates upload completed successfully for %s", run_dir_str)
+
+
 if __name__ == '__main__':
 
     try:
@@ -926,6 +975,11 @@ if __name__ == '__main__':
                         # Write desktop.ini file to change Windows File Explorer icon to pass icon
                         write_desktop_ini(run_dir, "pass")
                         success = True
+
+                        try:
+                            _post_run_extract_and_upload(run_dir)
+                        except Exception:
+                            logging.exception("Post-run extract/upload failed")
 
                         try:
                             close_log()
