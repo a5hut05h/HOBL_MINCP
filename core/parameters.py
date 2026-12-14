@@ -13,6 +13,7 @@ import subprocess
 import winreg
 import csv
 import os
+from core.log_redaction import remember_sensitive
 
 class Params(object):
 
@@ -40,6 +41,7 @@ class Params(object):
                 if section not in Params.fileParams:
                     Params.fileParams[section] = collections.OrderedDict()
                 Params.fileParams[section][key] = val
+                remember_sensitive(key, val)
 
     @classmethod
     def setOverrides(cls, override_list):
@@ -68,6 +70,7 @@ class Params(object):
     @classmethod
     def setOverride(cls, section, key, val):
         val = val.strip('"')
+        remember_sensitive(key, val)
         if section not in Params.overrides:
             Params.overrides[section] = collections.OrderedDict()
         base_val = Params.get_raw(section, key, False, recurse_init = True)
@@ -93,6 +96,7 @@ class Params(object):
     @classmethod
     def setParam(cls, section, key, val):
         val = val.strip('"')
+        remember_sensitive(key, val)
 
         # If section is None, find an existing section from defaults, else set to module
         if section == None:

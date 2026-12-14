@@ -27,6 +27,7 @@ if ("-e" in sys.argv):
 
 import core.arguments
 from core.parameters import Params
+from core.log_redaction import RedactingFormatter, redact
 from utilities.open_source.modules import get_parent_modules
 
 if "-d" not in sys.argv and "-dv" not in sys.argv:
@@ -289,7 +290,7 @@ class StreamHandlerWrapper(logging.StreamHandler):
                     url,
                     {
                         "scenarioId": int(dashboard_scenario_id),
-                        "errorInfo": record.message
+                        "errorInfo": redact(record.getMessage())
                     }
                 )
 
@@ -301,6 +302,9 @@ def open_log(log=None):
         logging.basicConfig(filename=log, filemode='w', level=logging.DEBUG, format='%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', force=True)
     else:
         logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', force=True)
+    for handler in logging.getLogger().handlers:
+        handler.setFormatter(RedactingFormatter('%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s'))
+    if not log:
         return
     global root
     root = logging.getLogger()
@@ -313,13 +317,13 @@ def open_log(log=None):
 
     if output_level == "DEBUG":
         ch.setLevel(logging.DEBUG)
-        formatter = logging.Formatter('%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', "%Y-%m-%d %H:%M:%S")
+        formatter = RedactingFormatter('%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', "%Y-%m-%d %H:%M:%S")
     elif output_level == "ERROR":
         ch.setLevel(logging.ERROR)
-        formatter = logging.Formatter('%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', "%Y-%m-%d %H:%M:%S")
+        formatter = RedactingFormatter('%(asctime)s %(levelname)s %(module)s:%(lineno)d  %(message)s', "%Y-%m-%d %H:%M:%S")
     else:
         ch.setLevel(logging.INFO)
-        formatter = logging.Formatter('%(asctime)s %(levelname)s %(message)s', "%Y-%m-%d %H:%M:%S")
+        formatter = RedactingFormatter('%(asctime)s %(levelname)s %(message)s', "%Y-%m-%d %H:%M:%S")
     ch.setFormatter(formatter)
     root.addHandler(ch)
 
