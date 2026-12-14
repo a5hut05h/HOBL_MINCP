@@ -10,10 +10,19 @@
 * **Make sure your DUT is a computer that is ONLY logged in with a dedicated test account.**  Files, emails, etc, may be deleted.  A work or personal computer may be used as a "Host", but not a "DUT".
 * For questions or issues, send mail to [HOBLsupport@microsoft.com](mailto:HOBLsupport@microsoft.com).  Attach the hobl.log file and relevant screen shots for any problematic test run.
 
+### Install this branch (Consumer Multitasker v0.5)
+
+The upstream HOBL installer downloads Microsoft's `main` branch, so use the setup files in this repository instead.
+
+1. Clone this repository and check out `consumer_multitasker_v0.5`, or download and extract the [branch ZIP](https://github.com/a5hut05h/HOBL_MINCP/archive/refs/heads/consumer_multitasker_v0.5.zip).
+2. From the repository root, run one of these:
+   * [local_setup.exe](local_setup.exe) to run HOBL on the DUT itself.
+   * [host_setup.exe](host_setup.exe) on a separate host. Then follow the [DUT setup instructions](docs/support/docs/HOBL_Setup.md).
+
 ### Quick Start for Local Web Browsing Battery Life Testing
 * Running locally (meaning HOBL is executing on the device directly with no host) can be useful for short term, one-off testing.  For long-term repeated testing, it's highly recommended to [set up](docs/support/docs/HOBL_Setup.md) a dedicated HOBL Host computer on a private network.
 * For official results, adjust the screen brightness to 150 nits, set Wi-Fi AP to 50 Mbps per client on 5 Ghz, and out-of-box audio volume.  Detailed instructions [here](docs/support/docs/HOBL_Setup.md#lab-setup).  For quick results, a free app for iPhone and Android called, "Screen Brightness Nits Meter" seems to do reasonably well for measuring screen brightness (be sure to set a white background for measurement).
-* Download the [HOBL Installer](https://github.com/microsoft/HOBL/releases/download/hobl_installer/hobl_installer.exe) to the test device (DUT) and execute it.  Select the "Local setup" option.
+* Install HOBL on the DUT as described in [Install this branch](#install-this-branch-consumer-multitasker-v05), using local_setup.exe.
 * After installation, the HOBL UI will open with a `Default` profile that is set up for local rundown testing.
 * With the profile selected, select `Web Rundown` from the Quick Launch menu, which can be found either by right-clicking on the profile, or opening the arrow on the `Launch Job` button on the top-right of the window.
 * The `rundown_web` test plan will execute and does the following:
@@ -34,7 +43,7 @@
 
 ### Quick Start for experienced HOBL users (novice users please read full [Setup](docs/support/docs/HOBL_Setup.md) instructions)
 * Make sure Git for Windows is installed on HOBL Host.
-* Clone repo (preferrably to c:\hobl, to avoid appsettings.json tweaks).
+* Clone this repository and check out `consumer_multitasker_v0.5` (preferrably to c:\hobl, to avoid appsettings.json tweaks).
 * Run host_setup.exe, located in the root folder.  Select both options.
 * Copy downloads\setup\dut_setup_\<ver\>.exe to a flash drive and run it on the DUT.  This will install SimpleRemote and configure the DUT for communication with the HOBL Host.  HOBL can't communicate without this, and you will see errors about failed remote directory creation and communication timeouts.
 * Verify network connectivity by pinging the DUT from the Host and vice versa.  Then run the comm_check scenario and make sure all checks pass.
