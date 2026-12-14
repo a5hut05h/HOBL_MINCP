@@ -463,6 +463,34 @@
                         "capture_id": "YTV40W",
                         "children": [],
                         "delay": "2",
+                        "description": "Check whether Camera is Already On",
+                        "enabled": true,
+                        "exception_on": "No match",
+                        "file_name": [
+                            "image_YTVHER.png",
+                            "image_16AUKM9.png",
+                            "image_1LKTR0U.png"
+                        ],
+                        "h": "1",
+                        "id": "YTVAF6",
+                        "match_threshold": "0.8",
+                        "type": "Check",
+                        "w": "1",
+                        "x": "0",
+                        "y": "0"
+                    }
+                ],
+                "description": "",
+                "enabled": true,
+                "id": "YTVA5J",
+                "type": "Try"
+            },
+            {
+                "children": [
+                    {
+                        "capture_id": "YTV40W",
+                        "children": [],
+                        "delay": "2",
                         "description": "Turn On Camera",
                         "enabled": true,
                         "exception_on": "No match",
@@ -477,20 +505,12 @@
                         "type": "Click",
                         "x": "0.669",
                         "y": "0.500"
-                    }
-                ],
-                "description": "",
-                "enabled": true,
-                "id": "YTVA5J",
-                "type": "Try"
-            },
-            {
-                "children": [
+                    },
                     {
                         "capture_id": "YTV40W",
                         "children": [],
-                        "delay": "2",
-                        "description": "Verify that Camera is On",
+                        "delay": "0.5",
+                        "description": "Verify Camera is On After Enabling",
                         "enabled": true,
                         "exception_on": "No match",
                         "file_name": [
@@ -499,10 +519,11 @@
                             "image_1LKTR0U.png"
                         ],
                         "h": "1",
-                        "id": "YTVAF6",
+                        "id": "20HRCNM",
                         "match_threshold": "0.8",
-                        "type": "Check",
-                        "w": "1",
+                        "timeout": "10",
+                        "type": "Check Until Found",
+                        "w": "0.5",
                         "x": "0",
                         "y": "0"
                     }
