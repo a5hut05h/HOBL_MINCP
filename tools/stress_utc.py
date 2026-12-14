@@ -104,7 +104,8 @@ class Tool(Scenario):
 
         # Run PerfParser to produce the raw CSV (Scenario, Metric, Duration)
         try:
-            self._host_call("utilities\\proprietary\\ParseUtc\\PerfParser.exe " + etl_trace + " " + manifest_file + " " + raw_output)
+            self._host_call(f'"utilities\\proprietary\\ParseUtc\\PerfParser.exe" '
+                            f'"{etl_trace}" "{manifest_file}" "{raw_output}"')
         except Exception as e:
             logging.warning(f"PerfParser returned an error (may still have partial output): {e}")
 
