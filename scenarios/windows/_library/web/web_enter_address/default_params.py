@@ -15,6 +15,7 @@ def run():
     Params.setDefault('web_enter_address', 'new_tab', '0', desc='', valOptions=['0', '1'])
     Params.setDefault('web_enter_address', 'web_site_load_time', '20', desc='', valOptions=[])
     Params.setDefault('web_enter_address', 'event_tag', '', desc='', valOptions=[])
+    Params.setDefault('web_enter_address', 'tag_navigation', '1', desc='', valOptions=['0', '1'])
     return
 
 def run_user_only():

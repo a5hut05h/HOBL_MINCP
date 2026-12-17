@@ -75,9 +75,9 @@
                 "value": "20"
             },
             {
-                "name": "[event_tag]",
-                "val_options": "",
-                "value": "Amazon_vacuum"
+                "name": "[tag_navigation]",
+                "val_options": "0, 1",
+                "value": "0"
             }
         ],
         "type": "Include"
@@ -115,6 +115,22 @@
     },
     {
         "children": [],
+        "delay": "0",
+        "description": "",
+        "enabled": true,
+        "id": "W2C4P7",
+        "include_path": "scenarios\\windows\\_library\\misc\\etw_event_tag",
+        "params": [
+            {
+                "name": "[event_tag]",
+                "val_options": "",
+                "value": "Amazon_vacuum"
+            }
+        ],
+        "type": "Include"
+    },
+    {
+        "children": [],
         "delay": "8",
         "description": "Vacuum",
         "enabled": true,
@@ -122,6 +138,22 @@
         "text": "vacuum\ue007",
         "type": "Type",
         "typing_delay": "[typing_delay]"
+    },
+    {
+        "children": [],
+        "delay": "0",
+        "description": "",
+        "enabled": true,
+        "id": "W2C4P8",
+        "include_path": "scenarios\\windows\\_library\\misc\\etw_event_tag",
+        "params": [
+            {
+                "name": "[event_tag]",
+                "val_options": "",
+                "value": "transactionend"
+            }
+        ],
+        "type": "Include"
     },
     {
         "children": [

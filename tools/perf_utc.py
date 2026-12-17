@@ -54,7 +54,8 @@ class Tool(Scenario):
 
         logging.info("Perf Tool - Running PerfParser on " + etl_trace)
 
-        self._host_call("utilities\\proprietary\\ParseUtc\\PerfParser.exe " + etl_trace + " " + manifest_file + " " + perf_output )
+        self._host_call(f'"utilities\\proprietary\\ParseUtc\\PerfParser.exe" '
+                        f'"{etl_trace}" "{manifest_file}" "{perf_output}"')
 
     def testTimeoutCallback(self):
         self.conn_timeout = True

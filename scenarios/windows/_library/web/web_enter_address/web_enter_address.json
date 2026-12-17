@@ -55,6 +55,17 @@
     },
     {
         "children": [],
+        "delay": "0",
+        "description": "",
+        "enabled": true,
+        "id": "W2C4T0",
+        "name": "[tag_navigation]",
+        "type": "Set Default",
+        "val_options": "0, 1",
+        "value": "1"
+    },
+    {
+        "children": [],
         "delay": "1.0",
         "description": "CTRL-l",
         "enabled": true,
@@ -64,20 +75,39 @@
         "typing_delay": "[typing_delay]"
     },
     {
-        "children": [],
-        "delay": "0",
-        "description": "Tag start of page load",
-        "enabled": true,
-        "id": "17XM795",
-        "include_path": "..\\..\\misc\\etw_event_tag",
-        "params": [
+        "children": [
             {
-                "name": "[event_tag]",
-                "val_options": "",
-                "value": "[event_tag]"
+                "children": [],
+                "delay": "0",
+                "description": "Tag start of page load",
+                "enabled": true,
+                "id": "17XM795",
+                "include_path": "..\\..\\misc\\etw_event_tag",
+                "params": [
+                    {
+                        "name": "[event_tag]",
+                        "val_options": "",
+                        "value": "[event_tag]"
+                    }
+                ],
+                "type": "Include"
             }
         ],
-        "type": "Include"
+        "description": "",
+        "enabled": true,
+        "eval_method": "!=",
+        "id": "W2C4T1",
+        "left_term": "[tag_navigation]",
+        "name": "",
+        "right_term": "0",
+        "type": "If"
+    },
+    {
+        "children": [],
+        "description": "",
+        "enabled": true,
+        "id": "W2C4T2",
+        "type": "End If"
     },
     {
         "children": [],
@@ -179,19 +209,38 @@
         "type": "Comment"
     },
     {
-        "children": [],
-        "delay": "0",
-        "description": "Tag end of page load",
-        "enabled": true,
-        "id": "17XM7TF",
-        "include_path": "..\\..\\misc\\etw_event_tag",
-        "params": [
+        "children": [
             {
-                "name": "[event_tag]",
-                "val_options": "",
-                "value": "transactionend"
+                "children": [],
+                "delay": "0",
+                "description": "Tag end of page load",
+                "enabled": true,
+                "id": "17XM7TF",
+                "include_path": "..\\..\\misc\\etw_event_tag",
+                "params": [
+                    {
+                        "name": "[event_tag]",
+                        "val_options": "",
+                        "value": "transactionend"
+                    }
+                ],
+                "type": "Include"
             }
         ],
-        "type": "Include"
+        "description": "",
+        "enabled": true,
+        "eval_method": "!=",
+        "id": "W2C4T3",
+        "left_term": "[tag_navigation]",
+        "name": "",
+        "right_term": "0",
+        "type": "If"
+    },
+    {
+        "children": [],
+        "description": "",
+        "enabled": true,
+        "id": "W2C4T4",
+        "type": "End If"
     }
 ]

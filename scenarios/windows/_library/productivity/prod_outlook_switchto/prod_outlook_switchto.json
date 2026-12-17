@@ -58,5 +58,21 @@
         "type": "Click",
         "x": "0.500",
         "y": "0.500"
+    },
+    {
+        "children": [],
+        "delay": "0",
+        "description": "Tag end of Outlook switch",
+        "enabled": true,
+        "id": "20KRCJ4",
+        "include_path": "scenarios\\windows\\_library\\misc\\etw_event_tag",
+        "params": [
+            {
+                "name": "[event_tag]",
+                "val_options": "",
+                "value": "transactionend"
+            }
+        ],
+        "type": "Include"
     }
 ]
